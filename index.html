@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>popucompus</title>
+<meta name="description" content="popucompus: placas de computación y microcontroladores de código abierto de piruetas. Placas y herramientas.">
+<style>
+:root {
+  --bg: #ffffff; --fg: #1d1d1b; --muted: #6b6b66; --card: #f3f2ee;
+  --line: #e2e0da; --accent: #ff9ecf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615; --fg: #ecebe6; --muted: #9a9993; --card: #222220;
+    --line: #333331;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1200px; margin: 0 auto; padding: 48px 16px 64px; }
+header h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1; margin: 0 0 16px; letter-spacing: -.02em; }
+header p { max-width: 640px; margin: 0; color: var(--muted); font-size: 1.125rem; }
+header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
+h2 {
+  font-size: 1.1rem; text-transform: lowercase; letter-spacing: .04em;
+  color: var(--muted); border-top: 1px solid var(--line);
+  padding-top: 16px; margin: 56px 0 16px;
+}
+h2 + p { margin: -8px 0 20px; color: var(--muted); max-width: 640px; }
+a { color: var(--fg); }
+.grid {
+  display: grid; gap: 16px; align-items: stretch;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+}
+article {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--card); border-radius: 8px; overflow: hidden;
+}
+.foto {
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 4 / 3; background: #ffffff; text-decoration: none;
+}
+.foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.foto.vacia::after { content: "sin render todavía"; color: #9a9993; font-size: .875rem; }
+.texto { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+article h3 { margin: 0; font-size: 1.125rem; }
+article p { margin: 0; font-size: .9375rem; flex: 1; }
+.estado {
+  display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 99px;
+  background: var(--bg); color: var(--muted); margin-left: 6px; vertical-align: 2px; font-weight: 400;
+}
+.enlaces { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .875rem; margin-top: 6px; }
+.todas { margin-top: 20px; }
+footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>popucompus</h1>
+  <p>Placas de computación y microcontroladores de <a href="https://piruetas.xyz">piruetas</a>, publicadas como hardware de código abierto: placas en KiCad, y las herramientas que hicimos para documentarlas.</p>
+  <nav>
+    <a href="#placas">placas</a>
+    <a href="#herramientas">herramientas</a>
+    <a href="placas/">todas las placas</a>
+  </nav>
+</header>
+
+<!--
+  Cada placa enlaza a su página en placas/<proyecto>/, que genera kicad-visor
+  con el nombre del .kicad_pro. Al publicar una revisión nueva, actualizar
+  aquí el nombre (por ejemplo frambu-v-0-rev-a → frambu-v-0-rev-b) y agregar
+  la revisión anterior a "exclude" en kicad-visor-config.py.
+-->
+
+<h2 id="placas">placas</h2>
+<div class="grid">
+
+  <article>
+    <a class="foto" href="placas/frambu-v-0-rev-a/"><img src="placas/frambu-v-0-rev-a/3d/iso-frente.png" alt="Render 3D de la placa de frambu" loading="lazy" onerror="this.parentElement.classList.add('vacia');this.remove()"></a>
+    <div class="texto">
+      <h3>frambu <span class="estado">en desarrollo</span></h3>
+      <p>Placa de desarrollo con el microcontrolador RP2040: 16 MB de flash, USB-C, botón BOOTSEL, conector SWD y pines compatibles con la Raspberry Pi Pico.</p>
+      <div class="enlaces">
+        <a href="https://piruetasxyz.github.io/frambu/">documentación</a>
+        <a href="placas/frambu-v-0-rev-a/">placa</a>
+        <a href="https://github.com/piruetasxyz/frambu">código</a>
+      </div>
+    </div>
+  </article>
+
+  <article>
+    <a class="foto" href="placas/plexo-v-0-rev-a/"><img src="placas/plexo-v-0-rev-a/3d/iso-frente.png" alt="Render 3D de la placa de plexo" loading="lazy" onerror="this.parentElement.classList.add('vacia');this.remove()"></a>
+    <div class="texto">
+      <h3>plexo</h3>
+      <p>Multiplexor de 6 potenciómetros para Raspberry Pi Pico, con un 74HC4051: seis perillas en una sola entrada analógica.</p>
+      <div class="enlaces">
+        <a href="placas/plexo-v-0-rev-a/">placa</a>
+        <a href="https://github.com/piruetasxyz/plexo">código</a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<p class="todas"><a href="placas/">Ver todas las placas →</a> esquemáticos, capas, renders 3D y videos, generados con kicad-visor.</p>
+
+<h2 id="herramientas">herramientas</h2>
+<p>Lo que hicimos para diseñar y documentar popucompus. Sirven para cualquier proyecto.</p>
+<div class="grid">
+
+  <article>
+    <div class="texto">
+      <h3>kicad-visor</h3>
+      <p>Documentación a partir de proyectos KiCad: esquemáticos, capas de la placa, renders 3D y videos turntable que se repiten sin cortes. Genera las páginas de placas de este sitio.</p>
+      <div class="enlaces">
+        <a href="https://piruetas.xyz/kicad-visor-demo/">demo</a>
+        <a href="https://github.com/piruetasxyz/kicad-visor">código</a>
+      </div>
+    </div>
+  </article>
+
+  <article>
+    <div class="texto">
+      <h3>kicad-retrata</h3>
+      <p>Acción de GitHub que captura el esquemático y la placa de cada proyecto y regenera su tabla de Bill of materials en Markdown.</p>
+      <div class="enlaces">
+        <a href="https://github.com/piruetasxyz/kicad-retrata">código</a>
+      </div>
+    </div>
+  </article>
+
+  <article>
+    <div class="texto">
+      <h3>popusintes</h3>
+      <p>La línea hermana: sintetizadores eurorack de código abierto de piruetas.</p>
+      <div class="enlaces">
+        <a href="https://piruetas.xyz/popusintes/">sitio</a>
+        <a href="https://github.com/piruetasxyz/popusintes">código</a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<footer>
+  <a href="https://piruetas.xyz">piruetas</a> ·
+  <a href="https://github.com/piruetasxyz">github</a> ·
+  <a href="https://instagram.com/piruetas.xyz">instagram</a> ·
+  <a href="https://github.com/piruetasxyz/popucompus">código de este sitio</a>
+</footer>
+
+</main>
+</body>
+</html>

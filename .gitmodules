@@ -1,0 +1,6 @@
+[submodule "placas/frambu"]
+	path = placas/frambu
+	url = https://github.com/piruetasxyz/frambu.git
+[submodule "placas/plexo"]
+	path = placas/plexo
+	url = https://github.com/piruetasxyz/plexo.git
