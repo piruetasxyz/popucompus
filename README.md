@@ -6,7 +6,7 @@ popucompus is the open source hardware line of computer and microcontroller boar
 
 ## Acerca de
 
-popucompus es la línea de placas de computación y microcontroladores de código abierto de [piruetas](https://piruetas.xyz). Su sitio ahora es parte de popusintesintesis: <https://piruetas.xyz/popusintesintesis/#popucompus>, y se arma en [piruetasxyz/popusintesintesis](https://github.com/piruetasxyz/popusintesintesis). Las placas nuevas se agregan allá.
+popucompus es la línea de placas de computación y microcontroladores de fuente abierta de [piruetas](https://piruetas.xyz). Su sitio ahora es parte de popusintesintesis: <https://piruetas.xyz/popusintesintesis/#popucompus>, y se arma en [piruetasxyz/popusintesintesis](https://github.com/piruetasxyz/popusintesintesis). Las placas nuevas se agregan allá.
 
 - `index.html` y `404.html`: redirigen la portada y las páginas de `placas/` al sitio nuevo.
 - `.github/workflows/publicar.yml`: publica las redirecciones.
